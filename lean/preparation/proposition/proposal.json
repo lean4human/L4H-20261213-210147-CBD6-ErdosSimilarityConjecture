@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given an infinite set $A \\subseteq \\mathbb{R}$",
+      "id": "infinite-real-pattern",
+      "lean_fragment": "∀ A : Set ℝ, A.Infinite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "存在 Lebesgue 可测集 $S \\subseteq \\mathbb{R}$，使得 $S$ 的 Lebesgue 测度为正",
+      "id": "positive-measurable-witness",
+      "lean_fragment": "∃ S : Set ℝ, MeasurableSet S ∧ 0 < MeasureTheory.volume S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A similarity of the real line has the form $x \\mapsto ax+b$ with $a,b\\in\\mathbb{R}$ and $a\\ne 0$. Negative values of $a$ allow reflection.",
+      "id": "signed-similarities",
+      "lean_fragment": "∀ a b : ℝ, a ≠ 0 → ¬ (Set.image (fun x : ℝ => a * x + b) A ⊆ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "也就是说，对任意满足 $a \\ne 0$ 的 $a,b \\in \\mathbb{R}$，都有 $\\{ax+b : x \\in A\\} \\not\\subseteq S$。",
+      "id": "avoidance-for-every-copy",
+      "lean_fragment": "∀ a b : ℝ, a ≠ 0 → ¬ (Set.image (fun x : ℝ => a * x + b) A ⊆ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given an infinite set $A \\subseteq \\mathbb{R}$, show that there is a Lebesgue-measurable set $S \\subseteq \\mathbb{R}$ of positive Lebesgue measure that contains no similar copy of $A$. In other words, for every $a,b \\in \\mathbb{R}$ with $a \\ne 0$, the set $\\{ax+b : x \\in A\\}$ is not contained in $S$.",
+      "id": "complete-claim",
+      "lean_fragment": "∀ A : Set ℝ, A.Infinite →\n  ∃ S : Set ℝ, MeasurableSet S ∧ 0 < MeasureTheory.volume S ∧\n    ∀ a b : ℝ, a ≠ 0 → ¬ (Set.image (fun x : ℝ => a * x + b) A ⊆ S)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-be4ee0d2c22bd00235718ff1b70350d170c5f99f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition requires a measurable witness of positive measure for each infinite real set. That witness must exclude every copy obtained by a translation and a nonzero real dilation, including reflections. The negation asserts the existence of an infinite pattern whose similar copies occur in every measurable set of positive Lebesgue measure.",
+      "credit": "Paul Erdős posed the conjecture in 1974. OpenAI proved the fixed geometric ratio case, and Alex Iosevich and Alexia Yavicoli gave an exposition of that proof. Kan Jiang and Lifeng Xi extended the result to positive sequences tending to zero with successive ratios eventually bounded away from zero.",
+      "motivation": "Every finite real pattern has a similar copy in every measurable set of positive Lebesgue measure. Erdős asked whether every infinite pattern can be avoided in some such set.",
+      "statement": "Given an infinite set $A \\subseteq \\mathbb{R}$, show that there is a Lebesgue-measurable set $S \\subseteq \\mathbb{R}$ of positive Lebesgue measure that contains no similar copy of $A$. In other words, for every $a,b \\in \\mathbb{R}$ with $a \\ne 0$, the set $\\{ax+b : x \\in A\\}$ is not contained in $S$.",
+      "title": "Erdős Similarity Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求对每个无限实数集都存在一个可测正测度见证。它须避开所有经平移和非零伸缩得到的相似副本，其中包括反射。其否定断言存在一个无限模式，在每个可测正 Lebesgue 测度集里都有相似副本。",
+      "credit": "保罗·埃尔德什于1974年提出猜想。OpenAI 证明了固定公比的等比序列情形，Alex Iosevich 和 Alexia Yavicoli 撰写了证明详解。Kan Jiang 和 Lifeng Xi 将该结果推广到相邻项比值最终有正下界且趋于零的正数序列。",
+      "motivation": "每个有限实数模式都能以相似副本出现在任何可测正测度实数集中。埃尔德什问，每个无限模式是否都能在某个这样的集合中被避开。",
+      "statement": "给定任意无限集 $A \\subseteq \\mathbb{R}$，证明存在 Lebesgue 可测集 $S \\subseteq \\mathbb{R}$，使得 $S$ 的 Lebesgue 测度为正，且 $S$ 不包含 $A$ 的任何相似副本。也就是说，对任意满足 $a \\ne 0$ 的 $a,b \\in \\mathbb{R}$，都有 $\\{ax+b : x \\in A\\} \\not\\subseteq S$。",
+      "title": "埃尔德什相似性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-210147-CBD6-ErdosSimilarityConjecture",
+  "review_scope": {
+    "boundary_cases": "有限模式不满足 A.Infinite。比例零排除，正负比例和平移零均合法。无界模式的每个非退化像仍无界，故有界正测集可避开。一般有界模式可抽取严格单调的收敛子序列，再平移及必要时反射，使其严格递减至零。",
+    "correspondence": {
+      "conclusion": "同一见证 S 对每个非零比例因子与每个实平移排除整个像的包含关系。正向解决避免猜想。经典否定等价于存在无限的测度普适模式，即每个可测正测度实数集都含该模式的某个非退化相似副本。",
+      "correspondence": "英中两版的题面与假设逐句对应，实际数学公式均经同版 KaTeX 渲染。英文用文字表达非包含，中文使用非子集关系符，Lean 对相同像的子集断言取否定。Lebesgue 可测见证可缩为正测度紧子集，保持避免性质并达到 Lean 的 Borel 可测条件。",
+      "definitions": "将原文 E 改记 A，将相似副本写为所有 a*x+b 的像。非零实数 a 保证比例因子非退化，负 a 包含反射。Mathlib 在实数上使用 Borel 可测结构与 Lebesgue 体积。",
+      "hypotheses": "模式 A 是实数集且无限，允许不可数、无界和不可测的 A。对每个 A 单独取实数集 S，要求 S 可测、体积严格大于零。遍历的实数平移任意，比例因子唯一约束为非零。",
+      "reviewer": "site-review-GHWAQv3xIB4MaaIVl_bcRqQdctWPGd0BLYkP1XKg7J8",
+      "scope": "目标覆盖印本第 4.33.7* 题的完整仿射猜想。紧接的可数归约保留为证明思路。相邻第 4.33.6* 与 4.33.8* 是别题。附引文的固定公比、二分之一、相邻比值有下界、例外参数和大尺度结果各有自己的适用条件。",
+      "source_statement": "Paul Erdős 的《Problems》，Mathematica Balkanica 第 4 卷（1974 年）第 203–204 页，印本第 204 页第 4.33.7* 题。原问要求给任一无限实数集 E 找到正测度实数集 S，S 避开 E 的所有几何相似副本。固定扫描的 PDF 第 8 页载有原题及其归约说明。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，直接使用实数、集合像、可测性和体积，定义了闭合的 wishpool_target_prop。固定 Formal Conjectures 声明展开 Erdos120For 后给出同型目标，其 sorry 只占位。准入 CI 与未来证明或否证的同次运行回执属于站内独立验收。",
+    "domains": "A 和 S 的类型均是 Set ℝ，比例 a、平移 b 和像中的自变量均为 ℝ。体积取扩展非负实值，正性比较允许无穷体积。正测度见证可以用截断及内正则性缩到有限正测度。",
+    "nonvacuity": "实数轴上存在无限模式，且可测正测度集存在，例如单位区间。对任一合法模式，恒等变换 a 等于一且 b 等于零已经要求 A 未被见证 S 全部包含。空集与零测度集都无法充当见证。",
+    "preparer": "site-publication-be4ee0d2c22bd00235718ff1b70350d170c5f99f",
+    "reviewer": "site-review-GHWAQv3xIB4MaaIVl_bcRqQdctWPGd0BLYkP1XKg7J8",
+    "source_sha256": "ad7f87975ac3a330a853dd08b9cc65effecc2b5be4afa132a0aa84b080ad85d8",
+    "target_digest": "35d97afedce217f494899818e0751f170f600fcbc469bb953155d0799b88e84f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Mathematica Balkanica 4 (1974), printed page 204, Problem 4.33.7*.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. OpenAI proved the fixed-ratio geometric progression case. Kan Jiang and Lifeng Xi gave an extension to positive null sequences whose successive ratios are bounded away from zero.",
+    "revision": "be4ee0d2c22bd00235718ff1b70350d170c5f99f",
+    "sha256": "ad7f87975ac3a330a853dd08b9cc65effecc2b5be4afa132a0aa84b080ad85d8"
+  },
+  "source_digest": "ad7f87975ac3a330a853dd08b9cc65effecc2b5be4afa132a0aa84b080ad85d8",
+  "sources": {
+    "README.md": {
+      "sha256": "ad7f87975ac3a330a853dd08b9cc65effecc2b5be4afa132a0aa84b080ad85d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ A : Set ℝ, A.Infinite →\n  ∃ S : Set ℝ, MeasurableSet S ∧ 0 < MeasureTheory.volume S ∧\n    ∀ a b : ℝ, a ≠ 0 → ¬ (Set.image (fun x : ℝ => a * x + b) A ⊆ S)\n)\n",
+    "state": "preparing",
+    "target_digest": "35d97afedce217f494899818e0751f170f600fcbc469bb953155d0799b88e84f"
+  },
+  "target_id": "proposition"
+}
