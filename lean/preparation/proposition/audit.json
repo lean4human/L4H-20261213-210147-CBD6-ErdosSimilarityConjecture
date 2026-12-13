@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任意有限集及空集均落在前件之外。对无界 A 可取单位区间作为避开集，有界 A 则包含可用来作归约的收敛子序列。",
+      "clause": "infinite-real-pattern",
+      "conclusion": "对每个符合前件的 A 都必须交付后续见证。要否证整个全称命题，需要一个实际的无限 A 使命题的见证不存在。",
+      "definitions": "Set ℝ 对应实数集合，A.Infinite 断言 A 具有无限多个不同元素，因此重复枚举不能把有限值域变成无限模式。",
+      "dependencies": "Lean 直接使用 Mathlib 的实数和集合无限性。固定上游 erdos_120 的外层类型同为对无限实数集的全称断言。",
+      "hypotheses": "给定对象只需是无限实数集，无需可测、有界、可数或递减。原文中的 E 和双语题面中的 A 充当同一个角色。",
+      "nonvacuity": "自然数嵌入实数后的值域是一个符合无限性前件的模式。单位区间存在也只让见证条件有候选，仍须检查它是否避开该模式。",
+      "quantifiers": "外层全称量词先固定任意实数集 A。无限性是进入后续存在断言的前件，未把量词限制为某个指定序列。",
+      "scope_and_credit": "这条量词来自 Erdős 第 4.33.7* 题首句。OpenAI 的固定公比类和 Jiang、Xi 的有比值下界类都只能为各自的 A 提供结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "扩展非负实值下的严格正性允许体积无穷。空集与零测度集均被排除。即使原见证体积无穷，实轴由可数个有界区间覆盖，仍可截得有限正测度部分。",
+      "clause": "positive-measurable-witness",
+      "conclusion": "中文题面关于见证的两项条件分别落实为 MeasurableSet S 和 0 < volume S。每个 Borel 见证也是 Lebesgue 可测见证，因此两个存在断言等价。",
+      "definitions": "实数上的 MeasurableSet 采用 Borel 可测结构，volume 为 Lebesgue 体积。对完成后的 Lebesgue 可测正测度集先截取正测度有界部分，再取其正测度紧子集，即可得到 Borel 见证。",
+      "dependencies": "使用 Mathlib 的实数体积以及 Lebesgue 测度的内正则性解释双语文本的完成可测性。后者给出语义等价，冻结目标没有把它列作附加假设。",
+      "hypotheses": "S 同时满足可测和体积严格为正。冻结目标不要求 S 有界、紧或体积有限。取正测度紧子集时，避免所有相似副本的条件随子集继承。",
+      "nonvacuity": "单位区间可测且体积为一，说明见证的测度条件可以满足。能否同时满足后续的全部排除条件，取决于给定模式。",
+      "quantifiers": "存在量词在给定 A 及其无限性之后，在比例和平移的全称量词之前。可给不同 A 选择不同见证 S。",
+      "scope_and_credit": "原刊要求正测度集，现代明确用语见 Jung、Lai、Mooroogen 第 1 节。OpenAI 与 Jiang、Xi 在各自特例中给出了更强的近满测度紧集见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 等于零会把非空模式压成单点，故排除。a 等于负一对应反射，b 等于零允许绕原点伸缩，两者都在量词范围里。",
+      "clause": "signed-similarities",
+      "conclusion": "这族变换与英文假设所定义的相似变换一致。Lean 固定每对 a、b 后，对该仿射像是 S 的子集这项断言取否定。",
+      "definitions": "像由每个 x 属于 A 时的 a*x+b 组成。实线几何相似变换就是这种非零伸缩再平移的映射，伸缩因子为负时反向。",
+      "dependencies": "使用 Mathlib 的 Set.image 和实数乘加。符号约定与固定上游及 Yip 第 1 节中全体非零实伸缩参数相同。",
+      "hypotheses": "a 的条件是 a ≠ 0，b 没有额外约束。对 A 或 S 没有平移不变性、对称性或与变换参数有关的假设。",
+      "nonvacuity": "取 a 为一、b 为零得到恒等映射。取 a 为负一、b 为零得到相反数集合，排除要求在正、负两个符号上都有实际内容。",
+      "quantifiers": "在同一个 S 下遍历所有有序实数参数对 a、b。对 a 非零的每对参数都需要满足否定包含的结论。",
+      "scope_and_credit": "原刊以初等几何的相似性描述副本，OpenAI 定理 1.1 和 Jiang、Xi 定理 1.1 都明确包含反射，分别限于论文所述模式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零平移或反射也必须排除全包含。两个集合可相交，也可部分重合。对同一 a、b 找到任一原像点，其像在 S 外就够。",
+      "clause": "avoidance-for-every-copy",
+      "conclusion": "Lean 排除的是整个仿射像被 S 包含，允许其余点甚至无穷多个点落在 S 内。中文的非子集号和英文的 is not contained in 都表达这一点。",
+      "definitions": "Set.image 收集对 A 全体元素的仿射像。对子集关系取否定等价于存在一个像点落在 S 外，对应中文公式中的非包含符号。",
+      "dependencies": "集合像与子集的定义足以把该条件展开为对每对参数有一个漏点。24 个实际双语公式已由固定 KaTeX 渲染，并核对中文的非子集关系符。",
+      "hypotheses": "排除断言沿用给定的无限 A、已选的可测正测度 S 和非零 a。它只需要每个仿射像有一点漏在 S 外。",
+      "nonvacuity": "只要某对合法参数的整个像都在 S 内，该 S 就失效。例外比例因子集的测度为零仍允许存在这样的参数，因此不足以验证该条件。",
+      "quantifiers": "一个 S 同时处理每一对合法参数。经典地，每一对 a、b 可有自己的违例点 x，见证 S 仍固定在参数全称量词之外。",
+      "scope_and_credit": "Kulkarni、Mora Cuéllar 的定理 1.2 控制例外参数集的大小，原问要求例外集为空。二进制 Lean 定理给出逐对参数的漏点，但仅在其固定模式成立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 A 无界可用有界正测见证。若 A 有界可抽取收敛至聚点的单侧严格单调子序列，平移并适当反射后唯一聚点为零且不取零。该子模式的任何避开集也避开 A。",
+      "clause": "complete-claim",
+      "conclusion": "证明 wishpool_target_prop 就回答 Erdős 所请求的普遍避免命题。证明其否定给出存在无限普适模式的肯定回答，与综述问题 1.1 的极性一致。",
+      "definitions": "原文以 E 指无限模式、以 S 指避免集。用 Mathlib 的像与体积解释后，闭合 Prop 既刻画可避免性，也允许从其经典否定提取测度普适性的刻画。",
+      "dependencies": "冻结声明是以 Mathlib 为基础的闭合定义。Formal Conjectures 的条目只提供对应声明。站内结果由固定目标下同次必需 CI 及证明回执决定。",
+      "hypotheses": "正向使用无限性、见证可测且正测度，以及 a 非零。否证所需的无限反例仍遵守相同可测目标集和相似变换约束。",
+      "nonvacuity": "固定比例的证明可检验某些无限 A 的分支。有限模式普适的反例不满足无限前件。否证须覆盖反例 A 的每一个可测正测度 S。",
+      "quantifiers": "完整正向顺序为任取无限 A，存在一个 S，然后遍历所有 a、b。经典地否定后，存在无限 A，使每个可测正测度 S 都有某对合法参数令整个像包含于其中。",
+      "scope_and_credit": "1974 年原刊在该题给出全称提问和随后的归约。Yip 2026 年 11 月 17 日的固定版本仍记载一般猜想开放，所核特例均未提供全称命题的证成或否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2dbb378a6d42aaae4495ae57f6072c09e03c5371b87241e595d78cfd07fd3116",
+  "repository": "lean4human/L4H-20261213-210147-CBD6-ErdosSimilarityConjecture",
+  "reviewer_operation": "site-review-GHWAQv3xIB4MaaIVl_bcRqQdctWPGd0BLYkP1XKg7J8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印本第 204 页第 4.33.7* 题写道 “Let E be an infinite set of real numbers. Prove that there is a set of real numbers S of positive measure which does not contain a set E' similar (in the sense of elementary geometry) to E.” 紧接一句说明可归约到唯一聚点为零且零不在其中的可数集。无界 A 的所有非退化相似副本无界，可取有界正测集。对有界无限 A，抽取趋于一个聚点的严格单调子序列并作仿射归一化，避开该子集即可避开原集。冻结目标保留全部无限实数集的原量词，涵盖两种伸缩符号，以对每个模式的一个可测正测度集同时排除所有副本。任一完成 Lebesgue 可测的正测度见证含正测度紧子集，故 Mathlib 的 Borel 可测见证表达等价条件。其否定正是综述第 1.1 问的肯定答案。相邻第 4.33.6* 和 4.33.8* 是另编号的问题。https://users.renyi.hu/~p_erdos/1974-27.pdf#page=8",
+  "source_digest": "ad7f87975ac3a330a853dd08b9cc65effecc2b5be4afa132a0aa84b080ad85d8",
+  "target_id": "proposition"
+}
